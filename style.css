@@ -1,6 +1,7 @@
 body {
-    background: rgb(2,0,36);
-    background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 47%, rgba(0,212,255,1) 100%);
+        background: linear-gradient(90deg, #000428, #004e92, #00c6fb);
+    background-size: 300% 300%;
+    animation: gradiente 12s ease infinite;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -16,6 +17,7 @@ body {
     margin-top: 23vh;
     border-bottom: 1px solid #f1f1f1;
     margin-bottom: 20px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.479);
 }
 .container {
     margin: 0 auto;
@@ -79,5 +81,84 @@ button {
     background-color: #25D366;
     border: none;
     border-radius: 15px;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+#btn {
+  transition: transform 1s ease;
+  cursor: pointer;
+}
+
+.card {
+    animation: fadeIn 0.8s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+button:hover {
+    transform: scale(1.05);
+    transition: transform 0.2s ease;
+}
+
+input:focus {
+    outline: none;
+    box-shadow: 0 0 8px rgba(0, 200, 255, 0.5);
+    transition: 0.2s;
+}
+
+input {
+    border-bottom: 2px solid #aaa;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #00eaff;
+}
+
+@keyframes gradiente {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.titulo {
+    animation: titleIn 1s ease forwards;
+}
+
+ 
+@keyframes titleIn { 
+    0% { opacity: 0; letter-spacing: -5px; }
+    100% { opacity: 1; letter-spacing: 1px; }
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+    transform: skewX(-20deg);
+}
+
+button:hover::before {
+    animation: shine 0.8s forwards;
+}
+
+@keyframes shine {
+    to { left: 120%; }
 }
